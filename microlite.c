@@ -11,6 +11,16 @@
 #include <sound/core.h>
 #include <sound/initval.h>
 #include <sound/asequencer.h>
+#include <linux/version.h>
+
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 16, 0)
+#define from_timer(var, callback_timer, timer_fieldname) \
+	timer_container_of(var, callback_timer, timer_fieldname)
+#endif
+
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 15, 0)
+#define del_timer_sync(t) timer_delete_sync(t)
+#endif
 
 // The micro lite offers modes for using either two Interrupt endpoints, two Bulk
 // endpoints, or an Isochronous output endpoint and an Interrupt input endpoint.
